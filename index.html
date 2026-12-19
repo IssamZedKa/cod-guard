@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COD Guard — Free Fake-Order Risk Checker + WhatsApp Confirmation Generator</title>
+<meta name="description" content="Free tool for COD sellers: score fake-order risk and generate WhatsApp confirmation messages in English, French and Arabic.">
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#0b1f17;color:#eef7f1}main{max-width:760px;margin:auto;padding:24px}h1{font-size:2rem;line-height:1.15}.card{background:#123326;border:1px solid #1f5c40;border-radius:16px;padding:20px;margin:16px 0}label{display:block;margin:12px 0 4px}input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #2a7a52;background:#0b1f17;color:#fff;box-sizing:border-box}button{background:#22c55e;color:#04150b;border:0;padding:14px 20px;border-radius:12px;font-weight:700;width:100%;margin-top:16px;cursor:pointer}.cta{background:#facc15}pre{white-space:pre-wrap;background:#07150e;padding:16px;border-radius:12px}.price{display:flex;gap:12px;flex-wrap:wrap}.price div{flex:1;min-width:200px}a{color:#4ade80}</style></head>
+<body><main>
+<p>ZedKa Automation</p><h1>Stop shipping fake COD orders.</h1>
+<p>Free: score an order's fake risk and generate a WhatsApp confirmation message (EN/FR/AR) in 30 seconds. No sign-up.</p>
+<div class="card"><h2>1. Check the order</h2>
+<label>Customer name</label><input id="name" placeholder="e.g. Sara">
+<label>Phone</label><input id="phone" placeholder="+2126...">
+<label>City</label><input id="city" placeholder="Casablanca">
+<label>Product + total (MAD)</label><input id="product" placeholder="Shoes — 349 MAD">
+<label>Phone reachable before?</label><select id="reach"><option value="0">Yes, answered before</option><option value="2">Never tried</option><option value="4">No answer / unreachable</option></select>
+<label>Address quality</label><select id="addr"><option value="0">Full address</option><option value="2">City only</option><option value="4">Vague / missing</option></select>
+<label>Order size vs usual</label><select id="size"><option value="0">Normal</option><option value="2">2x usual</option><option value="4">Huge / many units</option></select>
+<label>Language</label><select id="lang"><option value="en">English</option><option value="fr">Français</option><option value="ar">العربية</option></select>
+<button onclick="run()">Check risk + generate message</button>
+<pre id="out">Your result appears here.</pre></div>
+<div class="card"><h2>Pricing</h2><div class="price">
+<div><h3>Free</h3><p>This checker + message generator, unlimited.</p></div>
+<div><h3>COD Guard Skill — $9.99 one-time</h3><p>Full confirmation system: scripts EN/FR/AR, tracker, n8n workflow map for Shopify + WooCommerce.</p>
+<a href="https://www.agensi.io/skills/cod-whatsapp-order-confirmation-fake-order-guard-scripts"><button class="cta">Get the full system — $9.99</button></a></div>
+<div><h3>Done for you — from $80</h3><p>I build the WhatsApp automation for your store.</p>
+<a href="https://issamzedka.github.io/issam-services/"><button>See services + live demos</button></a></div>
+</div></div>
+<p>Built by Issam Zarbouk, ZedKa Automation, Casablanca. Honest note: risk score is a checklist heuristic, not a guarantee.</p>
+</main><script>
+function run(){let s=+reach.value+ +addr.value+ +size.value;let p=phone.value.replace(/\D/g,'');if(p.length<9)s+=3;if(!name.value||!city.value)s+=2;
+let level=s>=7?'HIGH RISK — call before shipping, do not ship unconfirmed':s>=4?'MEDIUM — confirm on WhatsApp first':'LOW — confirm and ship';
+let n=name.value||'there',pr=product.value||'your order',c=city.value||'your city';
+let msgs={en:`Hi ${n}, thanks for your order: ${pr}, delivery to ${c}, cash on delivery. Please reply YES to confirm, or tell us if anything is wrong.`,
+fr:`Bonjour ${n}, merci pour votre commande : ${pr}, livraison à ${c}, paiement à la livraison. Répondez OUI pour confirmer, ou dites-nous si quelque chose ne va pas.`,
+ar:`مرحباً ${n}، شكراً على طلبك: ${pr}، التوصيل إلى ${c}، الدفع عند الاستلام. رد بـ "نعم" للتأكيد، أو أخبرنا إذا كان هناك خطأ.`};
+out.textContent=`Risk score: ${s}/13 — ${level}\n\nWhatsApp message:\n${msgs[lang.value]}`;}
+</script></body></html>
